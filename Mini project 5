@@ -1,0 +1,86 @@
+import React, {useState} from "react";
+import "/App.css"; // for styling
+
+export default function AdmissionForm () {
+    consr [FormData, setFromData] useState ({
+        firstName: "",
+        lastName: ";
+        email: "",
+        dob: "",
+        grade: "",
+    });
+
+    function handleChange(e) {
+        const {name, value} = e.target;
+        setFormData ((prevData) => ({
+            ...prevData,
+            [name] : value,
+        }));
+    }
+    function handeSubmit(e) {
+    e.preventDefault();
+    console.log ("Admission Form Submitted!!", formData);
+    alert("Form submitted successfully! Check console for details.");
+    }
+
+    return (
+        <div className="form-container">
+            <h2>University Admission Form</h2>
+            <form onSubmit={handleSubmit}>
+                <label>First Name:</label>
+                <input
+                type="text"
+                name="firstName"
+                value={formData.firstName}
+                onChange={handleChange}
+                required
+                placeholder="Enter first name"
+                />
+
+                <label>Last Name:</label>
+                <input
+                type="text"
+                name="lasttName"
+                value={formData.lastName}
+                onChange={handleChange}
+                required
+                placeholder="Enter last name"
+                />
+
+                <label>Email:</label>
+                <input 
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                required
+                placeholer="Enter your email"
+                />
+
+                <label>Date of Birth</label>
+                <input
+                type="date"
+                name="dob"
+                value={formData.dob}
+                onChange={handleChange}
+                required/>
+
+                <label>Grade:</label>
+                <select
+                name="grade"
+                value={formData.grade}
+                onChange={handleChange}
+                required
+                >
+                <option value="">--Select Grade--</option>
+                <option value="Grade 10">--Grade 10--</option>
+                <option value="Grade 11">--Grade 11--</option>
+                <option value="Grade 12">--Grade 12--</option>
+                <option value="Undergraduate">Undergraduate</option>
+                </select>
+
+                <button type="submit"> Submit Application</button>
+            </form>
+        </div>
+    )
+}
